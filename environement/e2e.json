@@ -1,0 +1,16 @@
+{
+	"id": "cc3afeeb-bdd3-4206-a621-d268a7b6e0e2",
+	"name": "preprod",
+	"values": [
+		{
+			"key": "pre",
+			"value": "https://preprod.thrundrz.fr/backendpublic/public/api",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"color": null,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-07-16T12:35:19.250Z",
+	"_postman_exported_using": "Postman/12.19.0"
+}

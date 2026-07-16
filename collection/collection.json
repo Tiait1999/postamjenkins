@@ -1,0 +1,396 @@
+{
+  "info": {
+    "_postman_id": "b589f9cd-4fe0-4e87-a6ae-752f9cbf5d4b",
+    "name": "revesion3postman",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54702201"
+  },
+  "item": [
+    {
+      "name": "creation compte client",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "    pm.test(\"Status code is 200\", function () {\r",
+              "        pm.response.to.have.status(200);\r",
+              "    });\r",
+              "    pm.test(\"Creation du compte\", function (){\r",
+              "        // request\r",
+              "        let request_body = JSON.parse(pm.request.body.raw);\r",
+              "        let nomComplet_req = request_body.nomComplet;\r",
+              "        let email_req = request_body.email;\r",
+              "        let password_req = request_body.password;\r",
+              "        let telephone_req = request_body.telephone;\r",
+              "        // response\r",
+              "        let response_body = pm.response.json();\r",
+              "        let user = response_body.user;\r",
+              "        let nomComplet_res = user.nomComplet;\r",
+              "        let email_res = user.email;\r",
+              "        let telephone_res = user.telephone;\r",
+              "        // assersions\r",
+              "        pm.expect(nomComplet_req).to.equal(nomComplet_res);\r",
+              "        pm.expect(email_req).to.equal(email_res);\r",
+              "        //pm.expect(telephone_req).to.equal(telephone_res);\r",
+              "        })\r",
+              "\r",
+              "    pm.test(\"La réponse contient token\", function () {\r",
+              "    let response_body = pm.response.json();\r",
+              "    let token = response_body.token;\r",
+              "    pm.collectionVariables.set(\"token\",token);\r",
+              "    })"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "function randomNumberOfLength(length) {\r",
+              "  if (length < 1) throw new Error(\"length doit être >= 1\");\r",
+              "\r",
+              "  const min = length === 1 ? 0 : Math.pow(10, length - 1);\r",
+              "  const max = Math.pow(10, length) - 1;\r",
+              "\r",
+              "  return Math.floor(Math.random() * (max - min + 1)) + min;\r",
+              "}\r",
+              "\r",
+              "let randomNum = '0' + randomNumberOfLength(9); // ex: numéro à 10 chiffres\r",
+              "pm.collectionVariables.set(\"randomPhone\", randomNum);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nomComplet\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"password\": \"{{$randomPassword}}\",\r\n  \"telephone\": \"{{randomPhone}}\",\r\n  \"fcm_token\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{pre}}/v1/register/client",
+          "host": [
+            "{{pre}}"
+          ],
+          "path": [
+            "v1",
+            "register",
+            "client"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get categorie",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Sélection aléatoire d'une catégorie\", function () {\r",
+              "    let res_body = pm.response.json()\r",
+              "    let categories = res_body.data\r",
+              "    // Choix aléatoire dans la liste\r",
+              "    let randomIndex = Math.floor(Math.random() * categories.length)\r",
+              "    let randomCategorie = categories[randomIndex]\r",
+              "    // Stockage pour réutilisation dans une autre requête\r",
+              "    pm.collectionVariables.set(\"categorieId\", randomCategorie.id)\r",
+              "});\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"page\": 1,\r\n  \"categoryId\": {{categorieId}}\r\n}"
+        },
+        "url": {
+          "raw": "{{pre}}/v1/getCategorie",
+          "host": [
+            "{{pre}}"
+          ],
+          "path": [
+            "v1",
+            "getCategorie"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "selectionner un envr",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Afficher les événements de la catégorie demandée\", function () {\r",
+              "    let req_body = JSON.parse(pm.request.body.raw);\r",
+              "    let categoryId = req_body.categoryId;\r",
+              "\r",
+              "    let res_body = pm.response.json();\r",
+              "    let events = res_body.events;\r",
+              "\r",
+              "    console.log(`Catégorie demandée (id: ${categoryId}) - ${events.length} événement(s) trouvé(s) :`);\r",
+              "\r",
+              "    for (let i = 0; i < events.length; i++) {\r",
+              "        let e = events[i];\r",
+              "        console.log(`- id: ${e.id} | nom: ${e.nomEven} | catégorie: ${e.nomCat}`);\r",
+              "    }\r",
+              "\r",
+              "    let randomIndex = Math.floor(Math.random() * events.length);\r",
+              "    let randomEvent = events[randomIndex];\r",
+              "\r",
+              "    pm.collectionVariables.set(\"eventId\", randomEvent.id);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"page\": 1,\r\n  \"categoryId\": {{categorieId}}\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{pre}}/v1/evenementExplorer",
+          "host": [
+            "{{pre}}"
+          ],
+          "path": [
+            "v1",
+            "evenementExplorer"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ajout dans favoris",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"even_id\": {{eventId}}\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{pre}}/v1/favory/add",
+          "host": [
+            "{{pre}}"
+          ],
+          "path": [
+            "v1",
+            "favory",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "verifi favori",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Vérifier que l'événement est bien dans les favoris\", function () {\r",
+              "    let res_body = pm.response.json();\r",
+              "\r",
+              "    console.log(\"Réponse complète:\", JSON.stringify(res_body, null, 2));\r",
+              "\r",
+              "    // Essaie de trouver automatiquement le tableau, quelle que soit la clé\r",
+              "    let favoris = res_body.favoris || res_body.events || res_body.data || res_body.mesFavoris || res_body;\r",
+              "\r",
+              "    // Si la réponse elle-même est déjà un tableau\r",
+              "    if (!Array.isArray(favoris)) {\r",
+              "        console.log(\"Impossible de trouver un tableau dans la réponse, structure inattendue.\");\r",
+              "        pm.expect.fail(\"La réponse ne contient pas de tableau de favoris reconnaissable, voir logs pour la structure exacte.\");\r",
+              "        return;\r",
+              "    }\r",
+              "\r",
+              "    let eventId = parseInt(pm.collectionVariables.get(\"eventId\"));\r",
+              "    console.log(`Recherche de l'événement id: ${eventId} parmi ${favoris.length} favori(s) :`);\r",
+              "\r",
+              "    let trouve = false;\r",
+              "    for (let i = 0; i < favoris.length; i++) {\r",
+              "        let f = favoris[i];\r",
+              "        console.log(`- id: ${f.id ?? f.even_id ?? f.eventId} | data:`, JSON.stringify(f));\r",
+              "        if (f.id === eventId || f.even_id === eventId || f.eventId === eventId) {\r",
+              "            trouve = true;\r",
+              "        }\r",
+              "    }\r",
+              "\r",
+              "    pm.expect(trouve, `L'événement ${eventId} n'a pas été trouvé dans les favoris`).to.be.true;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"success\": true,\r\n  \"data\": [\r\n    {}\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{pre}}/v1/getFavory",
+          "host": [
+            "{{pre}}"
+          ],
+          "path": [
+            "v1",
+            "getFavory"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "randomPhone",
+      "value": ""
+    },
+    {
+      "key": "categorieId",
+      "value": ""
+    },
+    {
+      "key": "eventsId",
+      "value": ""
+    },
+    {
+      "key": "eventId",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "nomComplet": "Rodney D'Amore",
+  "email": "Pinkie_Roob@hotmail.com",
+  "password": "wPcPStn9wV8muKg",
+  "telephone": "0493210310",
+  "fcm_token": ""
+}

@@ -1,0 +1,46 @@
+level: log, messages: Réponse complète:,{
+  "success": true,
+  "data": [
+    {
+      "id": 1045,
+      "user_id": 121,
+      "nomEven": "AFTER DIJ'PARTY - KLIN X YSLO",
+      "sousNomEven": "Soirées",
+      "description": "<p>AFTER DIJ’ PARTY — LA DIJONCTÉE 🔥</p><p><br></p><p>Après l’effort… le lâcher-prise.</p><p><br></p><p>Rendez-vous au cœur du Fort Carnot pour prolonger l’expérience de La Dijonctée avec un after open-air qui va faire vibrer les murs ⚡</p><p><br></p><p>19h → 2h</p><p>Line-up : KLIN x YSLO</p><p><br></p><p>Deux univers, une même mission : faire monter la température.</p><p>House music &amp; more ils jouent leurs style, sans compromis, avec une seule idée en tête : vous faire kiffer du début à la fin.</p><p><br></p><p>Système son full L-Acoustics</p><p><br></p><p>Entre coureurs, fêtards, et amoureux de musique, on se retrouve pour célébrer ensemble  la fatigue en moins, l’énergie en plus.</p><p><br></p><p>Tu cours… ou tu viens directement pour danser. Dans tous les cas, prends ta place !</p>",
+      "dateEven": "2026-09-05 20:00:00",
+      "duree": "5h",
+      "prixEven": "On vous invite à visiter le site officiel",
+      "category_id": 22,
+      "imgEven": "https://thrundrz.fr/backendpublic/images/even_69f4a80e25c7c_knZjZ9.jpeg",
+      "videoEven": "empty",
+      "fileEven": "empty",
+      "codePostalEven": "21000",
+      "villeEven": "Dijon",
+      "rueEven": "1975 D107, 21121 Hauteville-lès-Dijon, France",
+      "nbr_jaime": 2,
+      "nbr_place": 0,
+      "nbr_reserved": 0,
+      "nbr_comment": 0,
+      "nbr_vues": 1,
+      "nbr_clicks": 1,
+      "created_at": "2026-05-01 13:18:06",
+      "type": "event",
+      "site": "https://shotgun.live/fr/events/la-dijonctee",
+      "conditionReservation": null,
+      "typeEvent": "Présentiel",
+      "noteEven": null,
+      "isGratuit": 0,
+      "isParking": 0,
+      "isHandicap": 0,
+      "isPersonnesSituationHandicapMental": 0,
+      "isAuditive": 0,
+      "isRestaurant": 0,
+      "ref": "REF-10451777641486",
+      "isVisited": "non",
+      "is_active": 1,
+      "nomCat": "Soirée"
+    }
+  ]
+}
+level: log, messages: Recherche de l'événement id: 1045 parmi 1 favori(s) :
+level: log, messages: - id: 1045 | data:,{"id":1045,"user_id":121,"nomEven":"AFTER DIJ'PARTY - KLIN X YSLO","sousNomEven":"Soirées","description":"<p>AFTER DIJ’ PARTY — LA DIJONCTÉE 🔥</p><p><br></p><p>Après l’effort… le lâcher-prise.</p><p><br></p><p>Rendez-vous au cœur du Fort Carnot pour prolonger l’expérience de La Dijonctée avec un after open-air qui va faire vibrer les murs ⚡</p><p><br></p><p>19h → 2h</p><p>Line-up : KLIN x YSLO</p><p><br></p><p>Deux univers, une même mission : faire monter la température.</p><p>House music &amp; more ils jouent leurs style, sans compromis, avec une seule idée en tête : vous faire kiffer du début à la fin.</p><p><br></p><p>Système son full L-Acoustics</p><p><br></p><p>Entre coureurs, fêtards, et amoureux de musique, on se retrouve pour célébrer ensemble  la fatigue en moins, l’énergie en plus.</p><p><br></p><p>Tu cours… ou tu viens directement pour danser. Dans tous les cas, prends ta place !</p>","dateEven":"2026-09-05 20:00:00","duree":"5h","prixEven":"On vous invite à visiter le site officiel","category_id":22,"imgEven":"https://thrundrz.fr/backendpublic/images/even_69f4a80e25c7c_knZjZ9.jpeg","videoEven":"empty","fileEven":"empty","codePostalEven":"21000","villeEven":"Dijon","rueEven":"1975 D107, 21121 Hauteville-lès-Dijon, France","nbr_jaime":2,"nbr_place":0,"nbr_reserved":0,"nbr_comment":0,"nbr_vues":1,"nbr_clicks":1,"created_at":"2026-05-01 13:18:06","type":"event","site":"https://shotgun.live/fr/events/la-dijonctee","conditionReservation":null,"typeEvent":"Présentiel","noteEven":null,"isGratuit":0,"isParking":0,"isHandicap":0,"isPersonnesSituationHandicapMental":0,"isAuditive":0,"isRestaurant":0,"ref":"REF-10451777641486","isVisited":"non","is_active":1,"nomCat":"Soirée"}

@@ -1,0 +1,11 @@
+function randomNumberOfLength(length) {
+  if (length < 1) throw new Error("length doit être >= 1");
+
+  const min = length === 1 ? 0 : Math.pow(10, length - 1);
+  const max = Math.pow(10, length) - 1;
+
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+let randomNum = '0' + randomNumberOfLength(9); // ex: numéro à 10 chiffres
+pm.collectionVariables.set("randomPhone", randomNum);

@@ -1,0 +1,3 @@
+level: log, messages: Catégorie demandée (id: 29) - 2 événement(s) trouvé(s) :
+level: log, messages: - id: 1144 | nom: BIG S | catégorie: Artistes locaux
+level: log, messages: - id: 1147 | nom: Camille Tissot | catégorie: Artistes locaux

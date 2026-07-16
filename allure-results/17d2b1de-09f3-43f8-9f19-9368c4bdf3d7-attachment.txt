@@ -1,0 +1,14 @@
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Sélection aléatoire d'une catégorie", function () {
+    let res_body = pm.response.json()
+    let categories = res_body.data
+    // Choix aléatoire dans la liste
+    let randomIndex = Math.floor(Math.random() * categories.length)
+    let randomCategorie = categories[randomIndex]
+    // Stockage pour réutilisation dans une autre requête
+    pm.collectionVariables.set("categorieId", randomCategorie.id)
+});
+

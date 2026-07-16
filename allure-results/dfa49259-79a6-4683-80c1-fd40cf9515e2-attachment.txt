@@ -1,0 +1,33 @@
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Vérifier que l'événement est bien dans les favoris", function () {
+    let res_body = pm.response.json();
+
+    console.log("Réponse complète:", JSON.stringify(res_body, null, 2));
+
+    // Essaie de trouver automatiquement le tableau, quelle que soit la clé
+    let favoris = res_body.favoris || res_body.events || res_body.data || res_body.mesFavoris || res_body;
+
+    // Si la réponse elle-même est déjà un tableau
+    if (!Array.isArray(favoris)) {
+        console.log("Impossible de trouver un tableau dans la réponse, structure inattendue.");
+        pm.expect.fail("La réponse ne contient pas de tableau de favoris reconnaissable, voir logs pour la structure exacte.");
+        return;
+    }
+
+    let eventId = parseInt(pm.collectionVariables.get("eventId"));
+    console.log(`Recherche de l'événement id: ${eventId} parmi ${favoris.length} favori(s) :`);
+
+    let trouve = false;
+    for (let i = 0; i < favoris.length; i++) {
+        let f = favoris[i];
+        console.log(`- id: ${f.id ?? f.even_id ?? f.eventId} | data:`, JSON.stringify(f));
+        if (f.id === eventId || f.even_id === eventId || f.eventId === eventId) {
+            trouve = true;
+        }
+    }
+
+    pm.expect(trouve, `L'événement ${eventId} n'a pas été trouvé dans les favoris`).to.be.true;
+});

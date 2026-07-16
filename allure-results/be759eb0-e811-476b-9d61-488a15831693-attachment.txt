@@ -1,0 +1,23 @@
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Afficher les événements de la catégorie demandée", function () {
+    let req_body = JSON.parse(pm.request.body.raw);
+    let categoryId = req_body.categoryId;
+
+    let res_body = pm.response.json();
+    let events = res_body.events;
+
+    console.log(`Catégorie demandée (id: ${categoryId}) - ${events.length} événement(s) trouvé(s) :`);
+
+    for (let i = 0; i < events.length; i++) {
+        let e = events[i];
+        console.log(`- id: ${e.id} | nom: ${e.nomEven} | catégorie: ${e.nomCat}`);
+    }
+
+    let randomIndex = Math.floor(Math.random() * events.length);
+    let randomEvent = events[randomIndex];
+
+    pm.collectionVariables.set("eventId", randomEvent.id);
+});

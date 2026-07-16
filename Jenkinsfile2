@@ -1,52 +1,91 @@
 pipeline {
     agent any
+
     parameters {
-        choice(name: 'environment', choices: ['preprod.json', 'e2e.json'], description: 'Choisissez le choix de l environement')
+        choice(
+            name: 'environment',
+            choices: ['preprod.json', 'e2e.json'],
+            description: 'Choisissez l environnement'
+        )
     }
+
     stages {
-        stage('global stage') {
+
+        stage('Run Newman') {
+
             agent {
                 docker {
                     image 'postman/newman:latest'
                     args '-u root --entrypoint='
                 }
             }
+
             stages {
-                stage('install deps') {
-                    steps {
-                        sh 'npm install newman-reporter-allure allure-commandline'
-                    }
-                }
-                stage('clean allure results') {
+
+                stage('Install dependencies') {
                     steps {
                         sh '''
-                            echo "Suppression du cache Allure..."
-                            rm -rf allure-results
-                            mkdir -p allure-results
-                            echo "Dossier allure-results nettoyé avec succès"
+                        npm install
+
+                        echo "===== Versions ====="
+                        node -v
+                        npm -v
+                        npx newman -v
+
+                        echo "===== Reporter installé ====="
+                        npm list newman-reporter-allure
                         '''
                     }
                 }
-                stage('run user test') {
+
+                stage('Clean Allure') {
                     steps {
-                        script {
-                            sh "newman run collection/collection.json -e environement/${params.environment} --reporters cli,allure --reporter-allure-resultsDir allure-results"
-                        }
+                        sh '''
+                        rm -rf allure-results
+                        mkdir -p allure-results
+                        '''
+                    }
+                }
+
+                stage('Run tests') {
+                    steps {
+                        sh """
+                        npx newman run collection/collection.json \
+                        -e environement/${params.environment} \
+                        -r cli,allure \
+                        --reporter-allure-resultsDir allure-results
+                        """
+                    }
+                }
+
+                stage('Debug Allure') {
+                    steps {
+                        sh '''
+                        echo "===== Workspace ====="
+                        pwd
+
+                        echo "===== Contenu ====="
+                        ls -la
+
+                        echo "===== Allure ====="
+                        ls -R allure-results || true
+
+                        echo "===== Nombre de fichiers ====="
+                        find allure-results -type f | wc -l
+                        '''
                     }
                 }
             }
         }
     }
+
     post {
         always {
-            script {
-                echo "fin de test"
-            }
-            allure([
+            allure(
                 includeProperties: false,
                 jdk: '',
                 results: [[path: 'allure-results']]
-            ])
+            )
         }
     }
 }

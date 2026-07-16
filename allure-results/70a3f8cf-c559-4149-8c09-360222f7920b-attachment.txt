@@ -1,0 +1,27 @@
+    pm.test("Status code is 200", function () {
+        pm.response.to.have.status(200);
+    });
+    pm.test("Creation du compte", function (){
+        // request
+        let request_body = JSON.parse(pm.request.body.raw);
+        let nomComplet_req = request_body.nomComplet;
+        let email_req = request_body.email;
+        let password_req = request_body.password;
+        let telephone_req = request_body.telephone;
+        // response
+        let response_body = pm.response.json();
+        let user = response_body.user;
+        let nomComplet_res = user.nomComplet;
+        let email_res = user.email;
+        let telephone_res = user.telephone;
+        // assersions
+        pm.expect(nomComplet_req).to.equal(nomComplet_res);
+        pm.expect(email_req).to.equal(email_res);
+        //pm.expect(telephone_req).to.equal(telephone_res);
+        })
+
+    pm.test("La réponse contient token", function () {
+    let response_body = pm.response.json();
+    let token = response_body.token;
+    pm.collectionVariables.set("token",token);
+    })
